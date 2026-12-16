@@ -123,8 +123,8 @@
     content:"";position:absolute;left:0;right:0;height:var(--row-h);
     z-index:2;pointer-events:none;
   }
-  .reel::before{top:0;background:linear-gradient(180deg,rgba(255,248,214,.92),rgba(255,248,214,0))}
-  .reel::after{bottom:0;background:linear-gradient(0deg,rgba(255,248,214,.92),rgba(255,248,214,0))}
+  .reel::before{top:0;background:linear-gradient(180deg,rgba(110,68,18,.62),rgba(110,68,18,0))}
+  .reel::after{bottom:0;background:linear-gradient(0deg,rgba(110,68,18,.62),rgba(110,68,18,0))}
   .payline{
     position:absolute;left:0;right:0;top:50%;height:var(--row-h);
     transform:translateY(-50%);z-index:3;pointer-events:none;
@@ -165,14 +165,10 @@
     text-align:center;padding:12px;
   }
   .result .label{font-size:13px;color:#3d7a52;letter-spacing:2px}
-  .result .dish{font-size:28px;font-weight:800;color:#e2542a;margin-top:2px;line-height:1.2}
+  .result .dish{font-size:34px;font-weight:800;color:#d43b16;margin-top:2px;line-height:1.2;letter-spacing:1px;text-shadow:0 2px 0 #fff,0 3px 10px rgba(212,59,22,.28)}
   .result .where{font-size:13px;color:#5a7a5f;margin-top:4px}
   .result.win{animation:pop .45s ease;background:rgba(255,215,94,.4)}
   @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-  .result .dish.rainbow{
-    background:linear-gradient(90deg,#ff8a3d,#e2542a,#3ca86a,#ff8a3d);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
 
   .toolbar{display:flex;gap:10px;margin-top:14px}
   .tool-btn{
@@ -592,7 +588,6 @@
     var box = $("result"), dish = $("dishText"), where = $("whereText");
     box.classList.remove("win"); void box.offsetWidth; box.classList.add("win");
     dish.textContent = winner.item.name;
-    dish.classList.add("rainbow");
     where.textContent = winner.group.location + " · " + winner.group.type;
     winSound();
   }
@@ -608,7 +603,6 @@
     $("machine").classList.add("spinning");
     $("lever").classList.add("pull");
     $("result").classList.remove("win");
-    $("dishText").classList.remove("rainbow");
     $("dishText").textContent = "你就懒吧，我帮你选";
     $("whereText").textContent = "命运正在转动";
     beep(220,0.08,"sawtooth",0.04);
